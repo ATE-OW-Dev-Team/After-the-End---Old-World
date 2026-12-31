@@ -631,14 +631,11 @@ offmap_patriarchs = {
 	}
 	holder_succession = {
 		culture = {
-			FROM = { # default culture for new emperor
-								# the left side here (and for culture, religion, graphical_culture and dynasty) can be a right hand side value (FROM, ROOT, a culture name, etc). and the right hand side / inside the brackets is a standard MTTH evaluation. Only the one with the highest weight will be used. If there's a tie, one of the tied values is picked at random
-				value = 0
-				additive_modifier = { #the new emperor will keep current culture if things are great
-					value = 100
-					#china_is_fine_trigger = yes
-					FROM = { culture_scope = { always = yes } } # Essentially a check that the previous emperor actually exists
-				}
+			# Must name a real culture. This list used to contain only FROM (inherit from the previous holder), so the
+			# first holder had nothing to inherit and every patriarch since 2354 had no culture. Naming them logged
+			# "Failed to generate first name for a male of the noculture".
+			lazian = {
+				value = 100
 			}
 		}
 
@@ -649,13 +646,11 @@ offmap_patriarchs = {
 		}
 
 		religion = {
-			FROM = {
-				value = 0
-				additive_modifier = { # the new emperor will keep current religion if things are great
-					value = 100
-					#china_is_fine_trigger = yes
-					FROM = { religion_scope = { always = yes } } # Essentially a check that the previous emperor actually exists
-				}
+			# Must name a real religion. This list used to contain only FROM (inherit from the previous holder), so the
+			# first holder had nothing to inherit and every patriarch since 2354 had no religion. Naming them logged
+			# "Failed to generate first name for a male of the noculture".
+			catholic = {
+				value = 100
 			}
 		}
 
@@ -677,11 +672,14 @@ offmap_patriarchs = {
 			}
 		}
 		
+		# Never let these weights reach 0. The game picks one rite to like, then a DIFFERENT one to dislike, and divides by the
+		# total weight. These used 'factor = 0' for a lost holy see, so once at most one patriarchate still held its see, the next
+		# patriarch succession divided by zero and crashed. 500 x 0.002 = 1: a lost see is very unlikely, but always possible.
 		likes = {
 			likes_latin_rite = {
-				value = 100
+				value = 500
 				modifier = {
-					factor = 0
+					factor = 0.002
 					k_papacy = {
 						holder_scope = {
 							NOR = {
@@ -701,9 +699,9 @@ offmap_patriarchs = {
 				}
 			}
 			likes_celtic_rite = {
-				value = 100
+				value = 500
 				modifier = {
-					factor = 0
+					factor = 0.002
 					d_celtic_patriarch = {
 						holder_scope = {
 							NOR = {
@@ -723,9 +721,9 @@ offmap_patriarchs = {
 				}
 			}
 			likes_iberian_rite = {
-				value = 100
+				value = 500
 				modifier = {
-					factor = 0
+					factor = 0.002
 					d_iberian_patriarch = {
 						holder_scope = {
 							NOR = {
@@ -745,9 +743,9 @@ offmap_patriarchs = {
 				}
 			}
 			likes_byzantine_rite = {
-				value = 100
+				value = 500
 				modifier = {
-					factor = 0
+					factor = 0.002
 					d_byzantine_patriarch = {
 						holder_scope = {
 							NOR = {
@@ -767,9 +765,9 @@ offmap_patriarchs = {
 				}
 			}
 			likes_slavic_rite = {
-				value = 100
+				value = 500
 				modifier = {
-					factor = 0
+					factor = 0.002
 					d_byzantine_patriarch = {
 						holder_scope = {
 							NOR = {
@@ -789,9 +787,9 @@ offmap_patriarchs = {
 				}
 			}
 			likes_armenian_rite = {
-				value = 100
+				value = 500
 				modifier = {
-					factor = 0
+					factor = 0.002
 					d_byzantine_patriarch = {
 						holder_scope = {
 							NOR = {
@@ -811,9 +809,9 @@ offmap_patriarchs = {
 				}
 			}
 			likes_maronite_rite = {
-				value = 100
+				value = 500
 				modifier = {
-					factor = 0
+					factor = 0.002
 					d_jerusalem_patriarch = {
 						holder_scope = {
 							NOR = {
@@ -833,9 +831,9 @@ offmap_patriarchs = {
 				}
 			}
 			likes_alexandrian_rite = {
-				value = 100
+				value = 500
 				modifier = {
-					factor = 0
+					factor = 0.002
 					d_jerusalem_patriarch = {
 						holder_scope = {
 							NOR = {
@@ -855,9 +853,9 @@ offmap_patriarchs = {
 				}
 			}
 			likes_aremaic_rite = {
-				value = 100
+				value = 500
 				modifier = {
-					factor = 0
+					factor = 0.002
 					d_jerusalem_patriarch = {
 						holder_scope = {
 							NOR = {
@@ -877,9 +875,9 @@ offmap_patriarchs = {
 				}
 			}
 			likes_indian_rite = {
-				value = 100
+				value = 500
 				modifier = {
-					factor = 0
+					factor = 0.002
 					d_jerusalem_patriarch = {
 						holder_scope = {
 							NOR = {
@@ -902,9 +900,9 @@ offmap_patriarchs = {
 		
 		dislikes = {
 			likes_latin_rite = {
-				value = 100
+				value = 500
 				modifier = {
-					factor = 0
+					factor = 0.002
 					k_papacy = {
 						holder_scope = {
 							NOR = {
@@ -924,9 +922,9 @@ offmap_patriarchs = {
 				}
 			}
 			likes_celtic_rite = {
-				value = 100
+				value = 500
 				modifier = {
-					factor = 0
+					factor = 0.002
 					d_celtic_patriarch = {
 						holder_scope = {
 							NOR = {
@@ -946,9 +944,9 @@ offmap_patriarchs = {
 				}
 			}
 			likes_iberian_rite = {
-				value = 100
+				value = 500
 				modifier = {
-					factor = 0
+					factor = 0.002
 					d_iberian_patriarch = {
 						holder_scope = {
 							NOR = {
@@ -968,9 +966,9 @@ offmap_patriarchs = {
 				}
 			}
 			likes_byzantine_rite = {
-				value = 100
+				value = 500
 				modifier = {
-					factor = 0
+					factor = 0.002
 					d_byzantine_patriarch = {
 						holder_scope = {
 							NOR = {
@@ -990,9 +988,9 @@ offmap_patriarchs = {
 				}
 			}
 			likes_slavic_rite = {
-				value = 100
+				value = 500
 				modifier = {
-					factor = 0
+					factor = 0.002
 					d_byzantine_patriarch = {
 						holder_scope = {
 							NOR = {
@@ -1012,9 +1010,9 @@ offmap_patriarchs = {
 				}
 			}
 			likes_armenian_rite = {
-				value = 100
+				value = 500
 				modifier = {
-					factor = 0
+					factor = 0.002
 					d_byzantine_patriarch = {
 						holder_scope = {
 							NOR = {
@@ -1034,9 +1032,9 @@ offmap_patriarchs = {
 				}
 			}
 			likes_maronite_rite = {
-				value = 100
+				value = 500
 				modifier = {
-					factor = 0
+					factor = 0.002
 					d_jerusalem_patriarch = {
 						holder_scope = {
 							NOR = {
@@ -1056,9 +1054,9 @@ offmap_patriarchs = {
 				}
 			}
 			likes_alexandrian_rite = {
-				value = 100
+				value = 500
 				modifier = {
-					factor = 0
+					factor = 0.002
 					d_jerusalem_patriarch = {
 						holder_scope = {
 							NOR = {
@@ -1078,9 +1076,9 @@ offmap_patriarchs = {
 				}
 			}
 			likes_aremaic_rite = {
-				value = 100
+				value = 500
 				modifier = {
-					factor = 0
+					factor = 0.002
 					d_jerusalem_patriarch = {
 						holder_scope = {
 							NOR = {
@@ -1100,9 +1098,9 @@ offmap_patriarchs = {
 				}
 			}
 			likes_indian_rite = {
-				value = 100
+				value = 500
 				modifier = {
-					factor = 0
+					factor = 0.002
 					d_jerusalem_patriarch = {
 						holder_scope = {
 							NOR = {
